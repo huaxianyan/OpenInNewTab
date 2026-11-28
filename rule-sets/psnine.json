@@ -6,9 +6,9 @@
   "homepage": "https://github.com/huaxianyan/OpenInNewTab/tree/main/rule-sets",
   "rules": [
     {
-      "name": "psnine.com 的选定链接",
+      "name": "www.psnine.com 的选定链接",
       "enabled": true,
-      "pagePattern": "https://psnine.com/*",
+      "pagePattern": "https://www.psnine.com/*",
       "linkSelector": "a[href]",
       "excludeSelector": ".header a[href], .cloud_tag a[href], .page a[href], .site-nav a[href]",
       "mode": "compatible"
