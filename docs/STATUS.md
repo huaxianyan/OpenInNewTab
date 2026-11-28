@@ -24,3 +24,13 @@
 - 验证边界：未运行 JavaScript 检查、规则测试、浏览器验收或打包，没有同步测试部署目录、更新安装或提交商店。
 - CI 与发布：本轮未推标签或修改规则文件。文档推送后的工作流结果未查询。
 - 下一步：按故障范围选择既有模块或 DOM 验证入口。发布前按清单走正式 Chrome 验收，保护原扩展 ID 对应的数据。
+
+## STATUS-002：PSNINE 规则跟随站点改用 www
+
+- 日期：2026-11-28。
+- 变更：`rule-sets/psnine.json` 的页面范围由 `https://psnine.com/*` 改为 `https://www.psnine.com/*`，规则名同步改为 `www.psnine.com 的选定链接`。`linkSelector` 与 `excludeSelector` 沿用浏览器导出结果，没有改动。
+- 依据：`https://psnine.com/` 与 `http://psnine.com/` 均 301 或 302 离开裸域，只有 `https://www.psnine.com/` 返回 200；旧页面范围不再命中实际页面。
+- 验证：`node scripts/sync-rule-index.mjs --check` 通过，`node --test tests/*.test.js` 18 项全过；推送后 `raw.githubusercontent.com` 上的规则文件已返回新页面范围。
+- 未做：没有另跑干净 Profile 验收、浏览器点击验收或打包，没有提交商店、没有推版本标签。
+- 已知影响：已导入的旧规则不会被自动替换，会在设置页残留且不再命中页面，需要用户删除或就地把页面范围改成 www。
+- 交付方式：云端规则直接读取 `main` 分支，已安装用户点「获取云端规则」即可拿到新版本，不需要重新发版。
