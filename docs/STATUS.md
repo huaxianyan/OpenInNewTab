@@ -25,12 +25,13 @@
 - CI 与发布：本轮未推标签或修改规则文件。文档推送后的工作流结果未查询。
 - 下一步：按故障范围选择既有模块或 DOM 验证入口。发布前按清单走正式 Chrome 验收，保护原扩展 ID 对应的数据。
 
-## STATUS-002：PSNINE 规则跟随站点改用 www
+## STATUS-002：PSNINE 规则跟随站点改用 www 并补充排除项
 
 - 日期：2026-11-28。
-- 变更：`rule-sets/psnine.json` 的页面范围由 `https://psnine.com/*` 改为 `https://www.psnine.com/*`，规则名同步改为 `www.psnine.com 的选定链接`。`linkSelector` 与 `excludeSelector` 沿用浏览器导出结果，没有改动。
-- 依据：`https://psnine.com/` 与 `http://psnine.com/` 均 301 或 302 离开裸域，只有 `https://www.psnine.com/` 返回 200；旧页面范围不再命中实际页面。
-- 验证：`node scripts/sync-rule-index.mjs --check` 通过，`node --test tests/*.test.js` 18 项全过；推送后 `raw.githubusercontent.com` 上的规则文件已返回新页面范围。
+- 变更：`rule-sets/psnine.json` 的页面范围由 `https://psnine.com/*` 改为 `https://www.psnine.com/*`，规则名同步改为 `www.psnine.com 的选定链接`；`excludeSelector` 补上 `.psnzz a[href]` 和 `.inav a[href]`，现为 `.header`、`.cloud_tag`、`.page`、`.site-nav`、`.psnzz`、`.inav` 六项。`linkSelector` 仍为 `a[href]`。
+- 依据：`https://psnine.com/` 与 `http://psnine.com/` 均 301 或 302 离开裸域，只有 `https://www.psnine.com/` 返回 200；旧页面范围不再命中实际页面。排除项以维护者本地扩展里正在生效的规则为准——首次导出的 ZIP 漏了两项，当时按“选择器无变化”记录的结论不成立。
+- 补充证据：`.psnzz` 与 `.inav` 在 `https://www.psnine.com/View/afile/p9base100801.css` 中有定义（前者为渐变横幅，后者为 7 列站内快捷导航），不是失效的遗留 class。
+- 验证：`node scripts/sync-rule-index.mjs --validate` 与 `--check` 通过，`node --test tests/*.test.js` 18 项全过；推送后 `raw.githubusercontent.com` 上的规则文件已返回新的页面范围和排除项。
 - 未做：没有另跑干净 Profile 验收、浏览器点击验收或打包，没有提交商店、没有推版本标签。
-- 已知影响：已导入的旧规则不会被自动替换，会在设置页残留且不再命中页面，需要用户删除或就地把页面范围改成 www。
+- 已知影响：已导入的旧规则不会被自动替换，会在设置页残留且不再命中页面，需要用户删除或手动补上 www 和两个新排除项。
 - 交付方式：云端规则直接读取 `main` 分支，已安装用户点「获取云端规则」即可拿到新版本，不需要重新发版。
